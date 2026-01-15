@@ -1,0 +1,161 @@
+<div class="hotel-listing">
+	<div class="regi-main">
+		<div id="wrapper2">
+			<div class="my-account">
+				<div class="account-right-div">
+					<div class="dashboard-heading">
+						<h2>Add Student</h2>
+						<ul class="breadcrumb right_bc">
+							<a routerLink="../" class="active">Back to Listing</a>
+						</ul>
+					</div>
+
+					<div class="dashboard-inner">
+						<div class="main-dash-summry Edit-profile edit-dealer-prof dealer-edit">
+							<form name="admin_form" id="admin_form" #form="ngForm" (ngSubmit)="onSubmit(form)">
+
+
+								<div class="input-row">
+									<div class="input-block">
+										<label>Name: <span class="star">*</span></label>
+										<span class="reg_span">
+											<input type="text" name="name" class="inputbox-main" ngModel required
+												#nameOfPerson="ngModel">
+										</span>
+										@if ((nameOfPerson.touched && nameOfPerson.invalid && nameOfPerson.dirty) ||
+										(submitted && nameOfPerson.invalid)) {
+										<p class="control">Name is required</p>
+										}
+									</div>
+								</div>
+
+
+								<div class="input-row">
+									<div class="input-block">
+										<label>Username: <span class="star">*</span></label>
+										<span class="reg_span">
+											<input type="text" name="username" class="inputbox-main" ngModel required
+												minlength="10" maxlength="20" #username="ngModel"
+												(ngModelChange)="validateUserNameUniqueness($event, username)">
+										</span>
+
+
+										@if ((username.touched || submitted) && username.invalid &&
+										username.errors?.['required']) {
+										<p class="control">Username is required</p>
+										}
+
+
+										@if ((username.touched || submitted) && username.value && username.value.length
+										< 10) { <p class="control">Username must be at least 10 characters
+											</p>
+											}
+
+
+											@if ((username.touched || submitted) && username.value &&
+											username.value.length > 20) {
+											<p class="control">Username must be maximum 20 characters</p>
+											}
+
+
+											@if (!userNameUnique && (!username.errors?.['required'] || username.value))
+											{
+											<p class="control">Username already exists</p>
+											}
+									</div>
+								</div>
+
+								<div class="input-row">
+									<div class="input-block">
+										<label>Registration Number: <span class="star">*</span></label>
+										<span class="reg_span">
+											<input type="text" name="registrationNumber" class="inputbox-main" ngModel
+												required #registrationNumber="ngModel"
+												(ngModelChange)="validateRegistrationNumber($event, registrationNumber)">
+										</span>
+
+
+										@if ((registrationNumber.touched || submitted) && registrationNumber.invalid &&
+										registrationNumber.errors?.['required'] &&
+										(!registrationNumber.value || registrationNumber.value.trim() === '')) {
+										<p class="control">Registration Number is required</p>
+										}
+
+
+										@if (!registrationNumberUnique && registrationNumber.value &&
+										registrationNumber.value.trim() !== '') {
+										<p class="control">Registration Number already exists</p>
+										}
+									</div>
+								</div>
+
+								<div class="input-row">
+									<div class="input-block">
+										<label>Email Id: <span class="star">*</span></label>
+										<span class="reg_span">
+											<input type="email" name="email" class="inputbox-main" ngModel required
+												email #email="ngModel"
+												(ngModelChange)="validateEmailUniqueness($event,email); validateEmail($event,email)">
+										</span>
+										@if ((email.touched && email.invalid && email.dirty) || (submitted &&
+										email.invalid)) {
+										<p class="control">Invalid or required email</p>
+										}
+										@if (!uniqueEmail) {
+										<p class="control">Email already exists</p>
+										}
+									</div>
+								</div>
+
+								<div class="password-row input-row">
+									<div class="password-fields-grid">
+
+										<div class="input-block">
+											<label>Password: <span class="star">*</span></label>
+											<span class="reg_span">
+												<input type="text" name="password" class="inputbox-main" ngModel
+													required #password="ngModel"
+													(ngModelChange)="validatePassword($event)">
+											</span>
+											@if (
+											passwordError) {
+											<p class="control">{{ passwordError}}</p>
+											}
+											@else if ((password.touched && password.invalid && password.dirty) ||
+											(submitted && password.invalid)) {
+											<p class="control">Password is required</p>
+											}
+										</div>
+
+										<div class="input-block">
+											<label>Confirm Password: <span class="star">*</span></label>
+											<span class="reg_span">
+												<input type="text" name="confirmPassword" class="inputbox-main" ngModel
+													required #confirmPassword="ngModel"
+													(ngModelChange)="validateConfirmPassword(password.value, $event, confirmPassword)">
+											</span>
+											@if (passwordsMatch) {
+											<p class="control">{{passwordsMatch}}</p>
+											}
+											@else if ((confirmPassword.touched && confirmPassword.invalid &&
+											confirmPassword.dirty) || (submitted && confirmPassword.invalid)) {
+											<p class="control">Confirm Password is required</p>
+											}
+
+										</div>
+									</div>
+								</div>
+								<div class="submit-class">
+									<input type="submit" value="Add" class="btn-submit">
+									<a routerLink="../">
+										<input type="button" value="Cancel" class="btn-submit">
+									</a>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

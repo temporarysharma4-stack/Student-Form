@@ -1,0 +1,29 @@
+<div class="student-details">
+    <div class="student-details-container">
+        <div class="student-info">
+            <div class="info-grid">
+                <div class="info-item username">
+                    <span>{{student.username}}</span>
+                </div>
+                <div class="info-item email">
+                    <span class="long-content">{{student.email}}</span>
+                </div>
+                <div class="info-item name">
+                    <span>{{student.name}}</span>
+                </div>
+                <div class="info-item registration">
+                    <span>{{student.registration_number}}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="edit-button" (click)="onEdit($event)">
+                <span>Edit</span>
+            </button>
+            <button class="delete-button" (click)="onDelete(student.username)">
+                <span>Delete</span>
+            </button>
+        </div>
+    </div>
+</div>

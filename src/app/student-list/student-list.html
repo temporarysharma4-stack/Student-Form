@@ -1,0 +1,53 @@
+<div class="main">
+    <div class="header">
+
+        <div class="header-top">
+            <h1 class="header-title">Student List</h1>
+
+            <div class="header-actions">
+                <div class="search-container">
+                    <input class="search-bar" placeholder="Enter text to search..." type="text" [(ngModel)]="searchTerm"
+                        (input)="onSearch()" />
+                </div>
+
+                <a routerLink="/add-details" class="add-btn">+ Add Student</a>
+            </div>
+        </div>
+
+
+        <div class="header-columns">
+            <div class="column-item username" (click)="onSort('username')">
+                Username <span>{{ sortColumn === 'username' ? (isAscending ? '▲' : '▼') : '' }}</span>
+            </div>
+            <div class="column-item email" (click)="onSort('email')">
+                Email <span>{{ sortColumn === 'email' ? (isAscending ? '▲' : '▼') : '' }}</span>
+            </div>
+            <div class="column-item name" (click)="onSort('name')"> 
+                Name <span>{{ sortColumn === 'name' ? (isAscending ? '▲' : '▼') : '' }}</span>
+            </div>
+            <div class="column-item registration" (click) = "onSort('registration_number')"> 
+                 Registration Number <span>{{ sortColumn === 'registration_number' ? (isAscending ? '▲' : '▼') : '' }}</span>
+            </div>
+            <div class = "column-item actions">
+                Actions
+            </div>
+        </div>
+
+        <div class="student-list">
+            @for(student of displayedStudents; track student.username) {
+            <div>
+                <app-student-information [student]="student" (onDeleteEvent)="onDelete($event)">
+                </app-student-information>
+            </div>
+            }
+            @empty {
+            <div class="no-students">
+                No students found. Click "Add Student" to add one.
+            </div>
+            }
+        </div>
+
+        <app-pagination [totalItems]="filteredStudents.length" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"
+            (changePage)="handlePageChange($event)" />
+
+    </div>

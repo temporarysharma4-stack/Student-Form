@@ -1,0 +1,25 @@
+<nav aria-label="Page navigation">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <a class="page-link" (click)="onPageChange(currentPage - 1)" href="javascript:void(0)">
+            Previous
+          </a>
+        </li>
+        
+        @for (page of getPageNumbers; track page) {
+        <li
+          class="page-item" 
+          [class.active]="page === currentPage"
+        >
+          <a class="page-link" (click)="onPageChange(page)" href="javascript:void(0)">
+            {{ page }}
+          </a>
+        </li>
+    }
+        <li class="page-item" [class.disabled]="(currentPage === totalPages) || (totalPages === 0)">
+          <a class="page-link" (click)="onPageChange(currentPage + 1)" href="javascript:void(0)">
+            Next
+          </a>
+        </li>
+      </ul>
+    </nav>
