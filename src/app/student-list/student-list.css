@@ -65,13 +65,14 @@
 }
 
 .add-btn {
-  padding: 9px 18px;
+
+  padding: 9px 28px;
   background-color: #4299e1;
   color: white !important;
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
-  transition: all 0.25s;
+
 }
 
 .add-btn:hover {
@@ -95,9 +96,6 @@
   padding: 8px 0;
 }
 
-
-
-
 .student-list {
   display: flex;
   flex-direction: column;
@@ -116,4 +114,13 @@
 .student-item:hover {
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   border-color: #cbd5e0;
+
+}
+
+.no-students {
+  text-align: center;
+  color: #718096;
+  font-size: 1.1rem;
+  margin-top: 2rem;
+
 }

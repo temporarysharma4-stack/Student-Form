@@ -102,8 +102,6 @@ export class StudentList implements OnInit {
   updateDisplayedStudents() {
     const startIndex = (this.currentPage - 1) * this.itemsPerPage;
     const endIndex = startIndex + this.itemsPerPage;
-
-
     this.displayedStudents = this.filteredStudents.slice(startIndex, endIndex);
   }
 

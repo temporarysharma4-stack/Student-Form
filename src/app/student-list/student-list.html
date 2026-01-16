@@ -41,10 +41,17 @@
             </div>
             }
             @empty {
+            @if(searchTerm !== ''){
+                <div class="no-students">
+                    No students match your search criteria.
+                </div>
+            }
+            @else {    
             <div class="no-students">
                 No students found. Click "Add Student" to add one.
             </div>
             }
+        }
         </div>
 
         <app-pagination [totalItems]="filteredStudents.length" [itemsPerPage]="itemsPerPage" [currentPage]="currentPage"

@@ -154,7 +154,6 @@ export class EditStudentComponent implements OnInit {
     return;
   }
   
-  // Check uniqueness but exclude current student's registration number
   const exists = this.studentService.details.find(
     detail => detail.registration_number === trimmedValue && 
               detail.registration_number !== this.originalRegistrationNumber
@@ -185,7 +184,6 @@ validateUserNameUniqueness(username: string, control: any) {
     return;
   }
 
-  // Check uniqueness but exclude current student's username
   const exists = this.studentService.details.some(
     detail => detail.username === username && 
               detail.username !== this.originalUsername
@@ -201,12 +199,10 @@ validateUserNameUniqueness(username: string, control: any) {
     delete currentErrors.notUnique;
   }
 
-  // Remove required error if there's some text
   if (username.length > 0 && currentErrors.required) {
     delete currentErrors.required;
   }
 
-  // Handle minlength error
   if (username.length < 10 && username.length > 0) {
     currentErrors.minlength = {
       requiredLength: 10,
